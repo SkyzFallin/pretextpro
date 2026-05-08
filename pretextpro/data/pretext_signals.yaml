@@ -1,0 +1,111 @@
+# Data-driven pretext catalog. Each entry defines:
+#   id           - stable slug used by --pretext flag
+#   name         - human label
+#   summary      - one-line description shown in plan
+#   base_score   - starting score before signal matching (printer-repair is highest by default)
+#   signals      - list of {match: <rule>, weight: <int>}
+#
+# Signal rules (evaluated against the building profile dict):
+#   building_tag_in: [list]           building tag matches one of these
+#   any_tenant_category_in: [list]    any tenant POI category matches
+#   any_nearby_category_in: [list]    any nearby POI category matches
+#   any_tenant_tag_kv: {k: v}         any tenant POI raw tag equals
+#   levels_gte: int                   building levels >= n
+#   levels_lt: int                    building levels < n
+#   tenant_count_gte: int             >= n distinct tenants in footprint
+#   tenant_count_lt: int              < n distinct tenants in footprint
+
+pretexts:
+  - id: printer-repair
+    name: Printer / copier repair
+    summary: >-
+      Default pretext. Low-scrutiny, plausible at almost any office, easy
+      to carry equipment, has reason to access most floors.
+    base_score: 50
+    signals:
+      - match: { building_tag_in: [office, commercial, retail] }
+        weight: 10
+      - match: { tenant_count_gte: 2 }
+        weight: 5
+      - match: { building_tag_in: [industrial, warehouse] }
+        weight: -30
+
+  - id: hvac
+    name: HVAC technician
+    summary: Rooftop / mechanical room access; plausible at any building with visible HVAC.
+    base_score: 20
+    signals:
+      - match: { building_tag_in: [industrial, warehouse, commercial] }
+        weight: 15
+      - match: { levels_gte: 4 }
+        weight: 10
+      - match: { any_tenant_category_in: [data_center] }
+        weight: 20
+
+  - id: isp
+    name: ISP / telecom installer
+    summary: Low-voltage cabling, network closet access; plausible at office and mixed-use.
+    base_score: 15
+    signals:
+      - match: { building_tag_in: [office, commercial] }
+        weight: 12
+      - match: { tenant_count_gte: 3 }
+        weight: 8
+
+  - id: telecom
+    name: Telecom carrier service
+    summary: MPOE / demarc access. Plausible at multi-tenant office and commercial sites.
+    base_score: 12
+    signals:
+      - match: { building_tag_in: [office, commercial] }
+        weight: 10
+      - match: { tenant_count_gte: 4 }
+        weight: 8
+
+  - id: pest-control
+    name: Pest control
+    summary: Whole-building access, common-area inspection routes.
+    base_score: 12
+    signals:
+      - match: { any_tenant_category_in: [restaurant, fast_food, cafe, food_court] }
+        weight: 15
+      - match: { tenant_count_gte: 3 }
+        weight: 8
+
+  - id: fls
+    name: Fire / life safety inspector
+    summary: Sprinklers, alarms, extinguishers; building-wide access expected.
+    base_score: 15
+    signals:
+      - match: { building_tag_in: [industrial, warehouse, commercial] }
+        weight: 12
+      - match: { levels_gte: 5 }
+        weight: 10
+
+  - id: janitorial
+    name: Janitorial / building maintenance
+    summary: Off-hours and common-area work. Strongest in multi-tenant.
+    base_score: 10
+    signals:
+      - match: { tenant_count_gte: 3 }
+        weight: 12
+      - match: { building_tag_in: [office, commercial] }
+        weight: 6
+
+  - id: courier
+    name: Courier / delivery
+    summary: Front-desk / mail-room interaction only; limited interior access.
+    base_score: 8
+    signals:
+      - match: { tenant_count_gte: 2 }
+        weight: 4
+
+  - id: vending
+    name: Vending / coffee service
+    summary: Break-room access; plausible at offices with employee density.
+    base_score: 8
+    signals:
+      - match: { building_tag_in: [office, commercial] }
+        weight: 8
+      - match: { any_tenant_category_in: [restaurant, fast_food, cafe] }
+        weight: -10
