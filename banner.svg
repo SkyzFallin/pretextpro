@@ -7,8 +7,44 @@
     </linearGradient>
   </defs>
   <rect width="760" height="180" fill="url(#bg)"/>
+
+  <!-- blueprint grid (right half) -->
+  <g stroke="#1f6feb" stroke-width="0.5" opacity="0.25">
+    <path d="M460 20 V160 M500 20 V160 M540 20 V160 M580 20 V160 M620 20 V160 M660 20 V160 M700 20 V160 M740 20 V160"/>
+    <path d="M460 40 H750 M460 60 H750 M460 80 H750 M460 100 H750 M460 120 H750 M460 140 H750"/>
+  </g>
+
+  <!-- building footprint polygon (schematic floor plan) -->
+  <g fill="none" stroke="#58a6ff" stroke-width="1.6">
+    <path d="M480 50 H600 V70 H650 V120 H600 V140 H520 V120 H480 Z"/>
+    <!-- interior partitions -->
+    <path d="M520 50 V90 H600 M520 90 V120 M580 90 V120 M650 90 H600" stroke-width="1" opacity="0.7"/>
+    <!-- entrance markers -->
+    <circle cx="520" cy="140" r="3" fill="#58a6ff"/>
+    <circle cx="650" cy="95" r="3" fill="#58a6ff"/>
+  </g>
+
+  <!-- crosshair / target reticle -->
+  <g stroke="#58a6ff" stroke-width="1" opacity="0.85">
+    <circle cx="700" cy="50" r="14" fill="none"/>
+    <circle cx="700" cy="50" r="4" fill="none"/>
+    <line x1="700" y1="32" x2="700" y2="44"/>
+    <line x1="700" y1="56" x2="700" y2="68"/>
+    <line x1="682" y1="50" x2="694" y2="50"/>
+    <line x1="706" y1="50" x2="718" y2="50"/>
+  </g>
+
+  <!-- coordinate ticks under building -->
+  <g fill="#8b949e" font-family="Courier New, monospace" font-size="9">
+    <text x="478" y="158">47.620513</text>
+    <text x="612" y="158">-122.349304</text>
+  </g>
+
+  <!-- text -->
   <text x="40" y="86" font-family="Courier New, monospace" font-size="48" font-weight="bold" fill="#58a6ff">pretextpro</text>
   <text x="40" y="118" font-family="Courier New, monospace" font-size="14" fill="#c9d1d9">OSINT building profiler &amp; pretext recommender</text>
   <text x="40" y="140" font-family="Courier New, monospace" font-size="12" fill="#8b949e">authorized red-team pre-engagement planning</text>
+
+  <!-- accent line -->
   <line x1="0" y1="170" x2="760" y2="170" stroke="#58a6ff" stroke-width="1"/>
 </svg>
